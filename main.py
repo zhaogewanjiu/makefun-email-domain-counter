@@ -24,6 +24,7 @@ def main() -> None:
     with open(os.path.join(in_dir, name), "rb") as fh:
         data = fh.read().lower()
     pattern = _CRLF if b"\r" in data else _LF
+    # findall+set keeps extraction and dedup in C; no per-line Python loop.
     count = len(set(pattern.findall(data)))
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, name[:-3] + ".out"), "w") as fh:
