@@ -9,7 +9,6 @@ extracts every domain after its single '@' and a set deduplicates them, so
 almost all work happens in C loops instead of per-line Python. A CRLF-safe
 pattern is used only when a carriage return is actually present.
 """
-# Review pass (helper team): CRLF-safe pattern added behind a memchr check; LF path stays fastest.
 import os
 import re
 
